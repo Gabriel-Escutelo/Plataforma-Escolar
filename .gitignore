@@ -1,0 +1,23 @@
+# Ambiente virtual
+.venv/
+
+# Variáveis de ambiente e palavras-passe
+.env
+.env.*
+!.env.example
+
+# Ficheiros Python temporários
+__pycache__/
+*.py[cod]
+
+# Base de dados SQLite
+*.sqlite3
+
+# Ficheiros gerados pelo Django
+staticfiles/
+
+# Caches e relatórios de ferramentas
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
