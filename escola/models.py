@@ -3,6 +3,7 @@ from django.contrib.auth.models import AbstractUser
 from django.utils import timezone
 from django.core.exceptions import ValidationError
 
+
 class Utilizador(AbstractUser):
     pass
 
@@ -56,6 +57,7 @@ class Turma(models.Model):
     def __str__(self):
         return f'{self.classe} - {self.get_nome_display()}'
 
+
 class Encarregado(models.Model):
     nome = models.CharField(max_length=150)
     bi = models.CharField(max_length=14, unique=True)
@@ -63,6 +65,9 @@ class Encarregado(models.Model):
     morada = models.TextField()
     eliminado_em = models.DateTimeField(null=True, blank=True)
     eliminado_com_aluno = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.nome
 
     @transaction.atomic
     def eliminar(self):
@@ -86,6 +91,7 @@ class Encarregado(models.Model):
 
         self.eliminado_em = timezone.now()
         self.save(update_fields=['eliminado_em'])
+
 
 class Aluno(models.Model):
     GENEROS = [
@@ -135,6 +141,7 @@ class Aluno(models.Model):
     def __str__(self):
         return self.nome
 
+
 class Matricula(models.Model):
     aluno = models.OneToOneField(
         Aluno,
@@ -150,3 +157,4 @@ class Matricula(models.Model):
 
     def __str__(self):
         return f'{self.aluno} - {self.turma}'
+

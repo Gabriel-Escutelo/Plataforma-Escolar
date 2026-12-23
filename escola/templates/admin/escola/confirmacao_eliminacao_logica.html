@@ -1,0 +1,62 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+
+{% block bodyclass %}
+    {{ block.super }} app-{{ opts.app_label }} model-{{ opts.model_name }} delete-confirmation
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+
+    <h1>Confirmar eliminação lógica</h1>
+
+    <p>
+        Tem a certeza de que pretende marcar
+        <strong>{{ escaped_object }}</strong>
+        como eliminado?
+    </p>
+
+    <p>
+        O registo não será apagado fisicamente da base de dados.
+        Ficará marcado como eliminado e deixará de aparecer
+        nas listas normais do sistema.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="submit-row">
+
+            <input type="hidden" name="post" value="yes">
+
+            {% if is_popup %}
+                <input
+                    type="hidden"
+                    name="_popup"
+                    value="1"
+                >
+            {% endif %}
+
+            {% if to_field %}
+                <input
+                    type="hidden"
+                    name="_to_field"
+                    value="{{ to_field }}"
+                >
+            {% endif %}
+
+            <input
+                type="submit"
+                value="Confirmar eliminação lógica"
+                class="deletelink"
+            >
+
+            <a href="{% url opts|admin_urlname:'changelist' %}">
+                Cancelar
+            </a>
+
+        </div>
+    </form>
+
+</div>
+{% endblock %}
