@@ -1,0 +1,248 @@
+
+/* =====================================================
+   IDENTIDADE VISUAL - CARROSSEL
+   ===================================================== */
+
+
+/* =====================================================
+   CABEÇALHO INSTITUCIONAL
+   ===================================================== */
+
+.carrossel-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 76px;
+
+    padding: 12px 32px;
+
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.carrossel-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    color: #172554 !important;
+    background-color: transparent !important;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    text-decoration: none !important;
+}
+
+.carrossel-brand:visited,
+.carrossel-brand:hover,
+.carrossel-brand:focus,
+.carrossel-brand:active {
+    color: #172554 !important;
+    background-color: transparent !important;
+    text-decoration: none !important;
+}
+
+.carrossel-brand:focus-visible {
+    outline: 2px solid #243b73;
+    outline-offset: 4px;
+}
+
+.carrossel-logo {
+    display: block;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* =====================================================
+   ESPAÇAMENTO DO CONTEÚDO
+   ===================================================== */
+
+#page {
+    padding-top: 76px;
+}
+
+
+/* =====================================================
+   BARRA LATERAL
+   ===================================================== */
+
+#nav-sidebar {
+    position: fixed !important;
+
+    top: 76px !important;
+    bottom: 0 !important;
+
+    max-height: calc(100vh - 76px) !important;
+
+    background-color: #172554 !important;
+    border-color: #243b73 !important;
+}
+
+#nav-sidebar-inner {
+    background-color: #172554 !important;
+    color: #ffffff !important;
+}
+
+
+/* =====================================================
+   CABEÇALHO INTERNO DA BARRA LATERAL
+   ===================================================== */
+
+/* Ecrãs grandes: esconder o cabeçalho interno. */
+
+@media (min-width: 1280px) {
+    #nav-sidebar-inner > div:first-child {
+        display: none !important;
+    }
+}
+
+/* Telemóveis e tablets:
+   esconder apenas a identificação original do Unfold,
+   mantendo o botão Close visível. */
+
+@media (max-width: 1279px) {
+    #nav-sidebar-inner > div:first-child > div:first-child {
+        display: none !important;
+    }
+
+    #nav-sidebar-inner > div:first-child > span {
+        margin-left: auto !important;
+    }
+}
+
+
+/* =====================================================
+   TÍTULO DO MENU
+   ===================================================== */
+
+#nav-sidebar-apps h2 {
+    color: #ffffff !important;
+}
+
+
+/* =====================================================
+   LINKS E ÍCONES
+   ===================================================== */
+
+#nav-sidebar-apps a {
+    color: #e2e8f0 !important;
+    background-color: transparent !important;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+#nav-sidebar-apps a span {
+    color: inherit !important;
+}
+
+#nav-sidebar-apps a:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+#nav-sidebar-apps a:focus,
+#nav-sidebar-apps a:active {
+    color: #ffffff !important;
+    background-color: #243b73 !important;
+}
+
+#nav-sidebar-apps a.active,
+#nav-sidebar-apps a.active:hover,
+#nav-sidebar-apps a.active:focus {
+    color: #ffffff !important;
+    background-color: #243b73 !important;
+
+    font-weight: 600;
+
+    border-left: 3px solid #f59e0b;
+}
+
+#nav-sidebar-apps a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -3px;
+}
+
+
+/* =====================================================
+   SUBMENUS
+   ===================================================== */
+
+#nav-sidebar-apps ul {
+    border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+#nav-sidebar-apps ul a {
+    color: #e2e8f0 !important;
+    background-color: transparent !important;
+}
+
+#nav-sidebar-apps ul a:hover,
+#nav-sidebar-apps ul a:focus,
+#nav-sidebar-apps ul a.bg-base-100 {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+
+/* =====================================================
+   SEPARADORES
+   ===================================================== */
+
+#nav-sidebar-inner hr {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+
+/* =====================================================
+   ÁREA PRINCIPAL
+   ===================================================== */
+
+#main {
+    background-color: #ffffff !important;
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
+
+@media (max-width: 640px) {
+    .carrossel-header {
+        min-height: 68px;
+        padding: 10px 16px;
+    }
+
+    .carrossel-brand {
+        font-size: 17px;
+        gap: 10px;
+    }
+
+    .carrossel-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    #page {
+        padding-top: 68px;
+    }
+
+    #nav-sidebar {
+        top: 68px !important;
+        max-height: calc(100vh - 68px) !important;
+    }
+}

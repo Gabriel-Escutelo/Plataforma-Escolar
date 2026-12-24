@@ -1,13 +1,15 @@
+
 from django.contrib import admin, messages
-from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.models import Group
 from django.contrib.admin.templatetags.admin_urls import add_preserved_filters
 from django.core.exceptions import ValidationError
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 
+from unfold.admin import ModelAdmin, StackedInline
+
 from .forms import AlunoForm, MatriculaForm
 from .models import (
-    Utilizador,
     Classe,
     Turma,
     Encarregado,
@@ -15,11 +17,22 @@ from .models import (
     Matricula,
 )
 
+# Título do painel administrativo
+admin.site.index_title = "Administração do Sistema"
 
-admin.site.register(Utilizador, UserAdmin)
+# =====================================================
+# CONTAS E GRUPOS
+# =====================================================
+
+# Impedir a gestão de grupos pelo Django Admin.
+admin.site.unregister(Group)
 
 
-class MatriculaInline(admin.StackedInline):
+# =====================================================
+# MATRÍCULA
+# =====================================================
+
+class MatriculaInline(StackedInline):
     model = Matricula
     form = MatriculaForm
     extra = 1
@@ -29,7 +42,11 @@ class MatriculaInline(admin.StackedInline):
     can_delete = False
 
 
-class EliminacaoLogicaAdmin(admin.ModelAdmin):
+# =====================================================
+# ELIMINAÇÃO LÓGICA
+# =====================================================
+
+class EliminacaoLogicaAdmin(ModelAdmin):
     actions = None
     delete_confirmation_template = (
         'admin/escola/confirmacao_eliminacao_logica.html'
@@ -107,6 +124,10 @@ class EliminacaoLogicaAdmin(admin.ModelAdmin):
             return HttpResponseRedirect(url)
 
 
+# =====================================================
+# ALUNOS
+# =====================================================
+
 @admin.register(Aluno)
 class AlunoAdmin(EliminacaoLogicaAdmin):
     form = AlunoForm
@@ -117,14 +138,23 @@ class AlunoAdmin(EliminacaoLogicaAdmin):
     ordering = ('nome',)
 
 
+# =====================================================
+# ENCARREGADOS
+# =====================================================
+
 @admin.register(Encarregado)
 class EncarregadoAdmin(EliminacaoLogicaAdmin):
     list_display = ('nome', 'bi', 'telefone')
     search_fields = ('nome', 'bi', 'telefone')
     ordering = ('nome',)
 
+
+# =====================================================
+# TURMAS
+# =====================================================
+
 @admin.register(Turma)
-class TurmaAdmin(admin.ModelAdmin):
+class TurmaAdmin(ModelAdmin):
     list_display = ('nome', 'classe')
     search_fields = ('nome', 'classe__numero')
     ordering = ('classe__numero', 'nome')
@@ -141,8 +171,13 @@ class TurmaAdmin(admin.ModelAdmin):
     def has_view_permission(self, request, obj=None):
         return True
 
+
+# =====================================================
+# CLASSES
+# =====================================================
+
 @admin.register(Classe)
-class ClasseAdmin(admin.ModelAdmin):
+class ClasseAdmin(ModelAdmin):
     list_display = ('numero',)
     search_fields = ('numero',)
     ordering = ('numero',)
