@@ -1,6 +1,7 @@
 from django import forms
 from django.core.exceptions import ValidationError
 from django.db.models import Q
+from django.db import transaction
 
 from .models import (
     Aluno,
@@ -15,7 +16,7 @@ class AlunoForm(forms.ModelForm):
 
     class Meta:
         model = Aluno
-        fields = '__all__'
+        fields = ('nome', 'data_nascimento', 'genero', 'telefone', 'morada', 'encarregados')
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -147,20 +148,24 @@ class MatriculaForm(forms.ModelForm):
 
     def save(self, commit=True):
         matricula = super().save(commit=False)
-
         classe = self.cleaned_data['classe']
         nome = self.cleaned_data['nome']
 
-        turma, criada = Turma.objects.get_or_create(
-            classe=classe,
-            nome=nome
-        )
+        if not commit:
+            turma = Turma.objects.filter(classe=classe, nome=nome).first()
+            if turma is None:
+                raise ValidationError(
+                    'A turma só pode ser criada ao guardar a matrícula, '
+                    'para evitar turmas sem alunos.'
+                )
+            matricula.turma = turma
+            return matricula
 
-        matricula.turma = turma
-
-        if commit:
+        # A turma e a matrícula são criadas/actualizadas na mesma transacção.
+        with transaction.atomic():
+            turma, _ = Turma.objects.get_or_create(classe=classe, nome=nome)
+            matricula.turma = turma
             matricula.save()
             self.save_m2m()
-
         return matricula
 

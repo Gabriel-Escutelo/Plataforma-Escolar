@@ -1,0 +1,7 @@
+{% extends 'escola/registration/base_auth.html' %}
+{% block title %}Meu perfil | Carrossel{% endblock %}
+{% block content %}<section class="profile-card"><div class="eyebrow">ÁREA PESSOAL</div><h1>Meu perfil</h1><p class="muted">Consulta e actualiza os dados da tua conta.</p>
+<div class="profile-grid"><div><small>Nome de utilizador</small><strong>{{ request.user.username }}</strong></div><div><small>Nome</small><strong>{{ request.user.get_full_name|default:'Não indicado' }}</strong></div><div><small>E-mail</small><strong>{{ request.user.email|default:'Não indicado' }}</strong></div><div><small>Conta criada em</small><strong>{{ request.user.date_joined|date:'d/m/Y' }}</strong></div></div>
+<div class="actions"><a class="primary link-button" href="{% url 'admin:index' %}">Abrir gestão escolar</a><a class="secondary" href="{% url 'editar_perfil' %}">Editar perfil</a><a class="secondary" href="{% url 'alterar_password' %}">Alterar palavra-passe</a></div>
+<div class="danger-zone"><h2>Eliminar conta</h2><p>Esta acção elimina apenas a tua conta de acesso. Os dados escolares permanecem.</p><a class="danger" href="{% url 'eliminar_conta' %}">Eliminar a minha conta</a></div>
+<form method="post" action="{% url 'sair' %}">{% csrf_token %}<button class="text-button" type="submit">Terminar sessão</button></form></section>{% endblock %}

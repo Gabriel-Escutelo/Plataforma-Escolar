@@ -1,0 +1,7 @@
+{% extends 'escola/registration/base_auth.html' %}
+{% block title %}Entrar | Carrossel{% endblock %}
+{% block content %}<section class="auth-card"><div class="eyebrow">BEM-VINDO DE VOLTA</div><h1>Entrar na plataforma</h1><p class="muted">Acede à área de gestão escolar.</p>
+<form method="post">{% csrf_token %}{% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form %}<label>{{ field.label }}{{ field }}{% if field.errors %}<span class="field-error">{{ field.errors|striptags }}</span>{% endif %}</label>{% endfor %}
+<input type="hidden" name="next" value="{{ next }}"><button class="primary" type="submit">Entrar</button></form>
+<div class="form-links"><a href="{% url 'password_reset' %}">Esqueci-me da palavra-passe</a><span>Não tens conta? <a href="{% url 'registar' %}">Criar conta</a></span></div></section>{% endblock %}

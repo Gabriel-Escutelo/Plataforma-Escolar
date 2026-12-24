@@ -23,6 +23,8 @@ class Classe(models.Model):
             (9, '9.ª Classe'),
         ]
     )
+    class Meta:
+        ordering = ['numero']
 
     def __str__(self):
         return self.get_numero_display()

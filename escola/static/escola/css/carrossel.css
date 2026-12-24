@@ -1,248 +1,228 @@
+/* =========================================================
+   CARROSSEL — identidade visual e experiência administrativa
+   ========================================================= */
+:root {
+    --carrossel-navy: #172554;
+    --carrossel-blue: #2563eb;
+    --carrossel-indigo: #4f46e5;
+    --carrossel-violet: #7c3aed;
+    --carrossel-cyan: #06b6d4;
+    --carrossel-coral: #f97316;
+    --carrossel-bg: #f4f7ff;
+    --carrossel-ink: #172033;
+    --carrossel-muted: #64748b;
+    --carrossel-line: #e5eaf5;
+}
 
-/* =====================================================
-   IDENTIDADE VISUAL - CARROSSEL
-   ===================================================== */
-
-
-/* =====================================================
-   CABEÇALHO INSTITUCIONAL
-   ===================================================== */
-
+/* Cabeçalho institucional comum a todas as páginas do painel */
 .carrossel-header {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0 0 auto 0;
     z-index: 100;
-
     display: flex;
     align-items: center;
-
     width: 100%;
-    min-height: 76px;
-
-    padding: 12px 32px;
-
-    background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    min-height: 78px;
+    padding: 10px clamp(18px, 3vw, 38px);
+    background: linear-gradient(105deg, #ffffff 0%, #f5f7ff 58%, #eef6ff 100%);
+    border-bottom: 1px solid #dce5f5;
+    box-shadow: 0 5px 22px rgba(30, 58, 138, .07);
 }
 
 .carrossel-brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 14px;
-
-    color: #172554 !important;
-    background-color: transparent !important;
-
-    font-size: 20px;
-    font-weight: 700;
-
+    gap: 13px;
+    padding: 3px 8px 3px 0;
+    color: var(--carrossel-navy) !important;
+    background: transparent !important;
     text-decoration: none !important;
 }
-
-.carrossel-brand:visited,
 .carrossel-brand:hover,
 .carrossel-brand:focus,
-.carrossel-brand:active {
-    color: #172554 !important;
-    background-color: transparent !important;
+.carrossel-brand:active,
+.carrossel-brand:visited {
+    color: var(--carrossel-navy) !important;
+    background: transparent !important;
     text-decoration: none !important;
 }
-
-.carrossel-brand:focus-visible {
-    outline: 2px solid #243b73;
-    outline-offset: 4px;
-}
-
+.carrossel-brand:focus-visible { outline: 3px solid #93c5fd; outline-offset: 5px; border-radius: 8px; }
 .carrossel-logo {
     display: block;
-
-    width: 48px;
-    height: 48px;
-
-    flex-shrink: 0;
-
+    width: 51px;
+    height: 51px;
+    flex: 0 0 51px;
     object-fit: contain;
+    filter: drop-shadow(0 3px 5px rgba(37, 99, 235, .16));
+}
+.carrossel-brand-copy { display: flex; flex-direction: column; gap: 1px; line-height: 1.05; }
+.carrossel-brand-name {
+    width: fit-content;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -.055em;
+    background: linear-gradient(100deg, #1d4ed8 0%, #4f46e5 43%, #9333ea 72%, #f97316 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.carrossel-brand-subtitle {
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .19em;
+    text-transform: uppercase;
 }
 
+#page { padding-top: 78px; min-height: 100vh; }
+#main { min-height: calc(100vh - 78px); background: var(--carrossel-bg) !important; }
 
-/* =====================================================
-   ESPAÇAMENTO DO CONTEÚDO
-   ===================================================== */
-
-#page {
-    padding-top: 76px;
-}
-
-
-/* =====================================================
-   BARRA LATERAL
-   ===================================================== */
-
+/* Navegação lateral */
 #nav-sidebar {
     position: fixed !important;
-
-    top: 76px !important;
+    top: 78px !important;
     bottom: 0 !important;
-
-    max-height: calc(100vh - 76px) !important;
-
-    background-color: #172554 !important;
-    border-color: #243b73 !important;
+    max-height: calc(100vh - 78px) !important;
+    background: linear-gradient(165deg, #172554 0%, #202d68 48%, #312e81 100%) !important;
+    border-color: rgba(191, 219, 254, .18) !important;
+    box-shadow: 8px 0 28px rgba(23, 37, 84, .12);
 }
-
 #nav-sidebar-inner {
-    background-color: #172554 !important;
-    color: #ffffff !important;
+    background: transparent !important;
+    color: #fff !important;
 }
-
-
-/* =====================================================
-   CABEÇALHO INTERNO DA BARRA LATERAL
-   ===================================================== */
-
-/* Ecrãs grandes: esconder o cabeçalho interno. */
-
 @media (min-width: 1280px) {
-    #nav-sidebar-inner > div:first-child {
-        display: none !important;
-    }
+    #nav-sidebar-inner > div:first-child { display: none !important; }
 }
-
-/* Telemóveis e tablets:
-   esconder apenas a identificação original do Unfold,
-   mantendo o botão Close visível. */
-
 @media (max-width: 1279px) {
-    #nav-sidebar-inner > div:first-child > div:first-child {
-        display: none !important;
-    }
-
-    #nav-sidebar-inner > div:first-child > span {
-        margin-left: auto !important;
-    }
+    #nav-sidebar-inner > div:first-child > div:first-child { display: none !important; }
+    #nav-sidebar-inner > div:first-child > span { margin-left: auto !important; color: #fff !important; }
 }
-
-
-/* =====================================================
-   TÍTULO DO MENU
-   ===================================================== */
-
-#nav-sidebar-apps h2 {
-    color: #ffffff !important;
-}
-
-
-/* =====================================================
-   LINKS E ÍCONES
-   ===================================================== */
-
+#nav-sidebar-apps h2,
+#nav-sidebar-apps h3 { color: #c7d2fe !important; font-weight: 800 !important; letter-spacing: .08em; }
 #nav-sidebar-apps a {
-    color: #e2e8f0 !important;
-    background-color: transparent !important;
-
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease;
+    color: #e5edff !important;
+    background: transparent !important;
+    border-radius: 10px;
+    margin: 3px 9px;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
 }
-
-#nav-sidebar-apps a span {
-    color: inherit !important;
-}
-
+#nav-sidebar-apps a span { color: inherit !important; }
 #nav-sidebar-apps a:hover {
-    color: #ffffff !important;
-    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #fff !important;
+    background: rgba(255,255,255,.13) !important;
+    transform: translateX(2px);
 }
-
 #nav-sidebar-apps a:focus,
-#nav-sidebar-apps a:active {
-    color: #ffffff !important;
-    background-color: #243b73 !important;
-}
-
+#nav-sidebar-apps a:active { color: #fff !important; background: rgba(129,140,248,.28) !important; }
 #nav-sidebar-apps a.active,
 #nav-sidebar-apps a.active:hover,
 #nav-sidebar-apps a.active:focus {
-    color: #ffffff !important;
-    background-color: #243b73 !important;
-
-    font-weight: 600;
-
-    border-left: 3px solid #f59e0b;
+    color: #fff !important;
+    background: linear-gradient(100deg, rgba(59,130,246,.36), rgba(124,58,237,.35)) !important;
+    font-weight: 800;
+    box-shadow: inset 3px 0 #fbbf24;
 }
+#nav-sidebar-apps a:focus-visible { outline: 2px solid #bfdbfe; outline-offset: -3px; }
+#nav-sidebar-apps ul { border-color: rgba(255,255,255,.18) !important; }
+#nav-sidebar-apps ul a { color: #dbeafe !important; }
+#nav-sidebar-inner hr { border-color: rgba(255,255,255,.18) !important; }
 
-#nav-sidebar-apps a:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: -3px;
+/* Pesquisa da navegação */
+#nav-sidebar input,
+#nav-sidebar form input,
+#nav-sidebar [type="search"] {
+    color: #fff !important;
+    background: rgba(255,255,255,.11) !important;
+    border: 1px solid rgba(255,255,255,.2) !important;
+    border-radius: 10px !important;
 }
+#nav-sidebar input::placeholder { color: #c7d2fe !important; }
 
-
-/* =====================================================
-   SUBMENUS
-   ===================================================== */
-
-#nav-sidebar-apps ul {
-    border-color: rgba(255, 255, 255, 0.25) !important;
+/* Área de trabalho e superfícies */
+#content { padding-top: 8px; }
+#main .container,
+#main [class*="rounded"] { border-radius: 13px; }
+#main table { border-collapse: separate; border-spacing: 0; overflow: hidden; }
+#main table thead th {
+    color: #334155;
+    background: #eef2ff;
+    font-weight: 800;
+    border-bottom: 1px solid #dbe4f5;
 }
-
-#nav-sidebar-apps ul a {
-    color: #e2e8f0 !important;
-    background-color: transparent !important;
+#main table tbody tr { transition: background .16s ease; }
+#main table tbody tr:hover { background: #f1f5ff !important; }
+#main table tbody td { border-bottom-color: #e8edf6; }
+#main input:focus,
+#main select:focus,
+#main textarea:focus {
+    border-color: #818cf8 !important;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.13) !important;
 }
-
-#nav-sidebar-apps ul a:hover,
-#nav-sidebar-apps ul a:focus,
-#nav-sidebar-apps ul a.bg-base-100 {
-    color: #ffffff !important;
-    background-color: rgba(255, 255, 255, 0.12) !important;
+#main button[type="submit"],
+#main .submit-row input,
+#main a.button {
+    border-radius: 9px;
+    font-weight: 750;
+    transition: transform .15s ease, box-shadow .15s ease;
 }
+#main button[type="submit"]:hover,
+#main .submit-row input:hover,
+#main a.button:hover { transform: translateY(-1px); box-shadow: 0 5px 13px rgba(37,99,235,.16); }
 
-
-/* =====================================================
-   SEPARADORES
-   ===================================================== */
-
-#nav-sidebar-inner hr {
-    border-color: rgba(255, 255, 255, 0.2) !important;
+/* Página de detalhe de turma: lista dos alunos */
+.carrossel-students-panel {
+    width: 100%;
+    max-width: 850px;
+    overflow: hidden;
+    border: 1px solid #e1e8f5;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(30,58,138,.06);
 }
-
-
-/* =====================================================
-   ÁREA PRINCIPAL
-   ===================================================== */
-
-#main {
-    background-color: #ffffff !important;
+.carrossel-students-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 17px 20px;
+    background: linear-gradient(100deg, #eef2ff, #f0f9ff 70%, #faf5ff);
+    border-bottom: 1px solid #e1e8f5;
 }
-
-
-/* =====================================================
-   RESPONSIVIDADE
-   ===================================================== */
+.carrossel-students-heading strong { color: #273779; font-size: 15px; }
+.carrossel-students-heading > span { color: #64748b; font-size: 12px; }
+.carrossel-students-list { list-style: none; margin: 0; padding: 4px 18px; }
+.carrossel-student-row { display: flex; align-items: center; gap: 12px; padding: 12px 3px; border-bottom: 1px solid #edf1f7; }
+.carrossel-student-row:last-child { border-bottom: 0; }
+.carrossel-student-avatar {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 850;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+.carrossel-student-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.carrossel-student-info a { color: #273779 !important; font-size: 14px; font-weight: 750; text-decoration: none; }
+.carrossel-student-info a:hover { color: #4f46e5 !important; text-decoration: underline; }
+.carrossel-student-info small { color: #64748b; font-size: 12px; }
+.carrossel-empty-state { display: flex; flex-direction: column; gap: 5px; padding: 22px; border: 1px dashed #cbd5e1; border-radius: 12px; background: #f8faff; }
+.carrossel-empty-state strong { color: #334155; }
+.carrossel-empty-state span { color: #64748b; font-size: 13px; }
 
 @media (max-width: 640px) {
-    .carrossel-header {
-        min-height: 68px;
-        padding: 10px 16px;
-    }
-
-    .carrossel-brand {
-        font-size: 17px;
-        gap: 10px;
-    }
-
-    .carrossel-logo {
-        width: 40px;
-        height: 40px;
-    }
-
-    #page {
-        padding-top: 68px;
-    }
-
-    #nav-sidebar {
-        top: 68px !important;
-        max-height: calc(100vh - 68px) !important;
-    }
+    .carrossel-header { min-height: 68px; padding: 8px 15px; }
+    .carrossel-logo { width: 43px; height: 43px; flex-basis: 43px; }
+    .carrossel-brand { gap: 10px; }
+    .carrossel-brand-name { font-size: 22px; }
+    .carrossel-brand-subtitle { font-size: 9px; }
+    #page { padding-top: 68px; }
+    #main { min-height: calc(100vh - 68px); }
+    #nav-sidebar { top: 68px !important; max-height: calc(100vh - 68px) !important; }
+    .carrossel-students-heading { align-items: flex-start; flex-direction: column; }
 }

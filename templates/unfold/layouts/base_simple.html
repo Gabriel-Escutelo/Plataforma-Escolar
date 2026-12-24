@@ -5,14 +5,7 @@
 
 {% block base %}
     <header class="carrossel-header">
-        <a href="{% url 'admin:index' %}" class="carrossel-brand">
-            <img
-                src="{% static 'escola/images/logo.png' %}"
-                alt="Logótipo Carrossel"
-                class="carrossel-logo"
-            >
-            <span>Carrossel - Gestão Escolar</span>
-        </a>
+        {% include "includes/carrossel_brand.html" %}
     </header>
 
     <div id="page" class="flex min-h-screen">
